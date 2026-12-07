@@ -16,7 +16,7 @@ export function whatsappUrl(text: string): string {
 }
 
 /** The invitation banner, also used as the link-preview (Open Graph) image. */
-export const ogImage = `${import.meta.env.BASE_URL}og-image.jpg`
+export const ogImage = `${import.meta.env.BASE_URL}og-image-v2.jpg`
 
 async function bannerFile(): Promise<File | null> {
   try {
@@ -35,7 +35,7 @@ async function bannerFile(): Promise<File | null> {
  */
 export async function shareInvitation(pageUrl: string): Promise<boolean> {
   // Always share the public address, so the WhatsApp preview shows the banner.
-  const site = import.meta.env.VITE_SITE_URL as string | undefined
+  const site = (import.meta.env.VITE_SITE_URL as string | undefined) ?? 'https://chaarulatha-dhanush-wedding-invitations.pages.dev'
   const url = site ? `${site.replace(/\/$/, '')}/` : pageUrl
   const text = shareMessage(url)
   if (typeof navigator !== 'undefined' && 'share' in navigator) {
