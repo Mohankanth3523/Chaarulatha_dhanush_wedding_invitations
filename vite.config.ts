@@ -9,7 +9,7 @@ function siteUrl(url: string): Plugin {
 }
 
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), tailwindcss(), siteUrl(loadEnv(mode, process.cwd(), 'VITE_').VITE_SITE_URL ?? 'https://chaarulatha_dhanush_wedding_invitations.pages.dev')],
+  plugins: [react(), tailwindcss(), siteUrl(loadEnv(mode, process.cwd(), 'VITE_').VITE_SITE_URL ?? 'https://chaarulatha-dhanush-wedding-invitations.pages.dev')],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
