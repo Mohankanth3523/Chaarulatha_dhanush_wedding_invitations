@@ -1,8 +1,6 @@
 import { motion } from 'framer-motion'
-import { Agal, BrassLamp, Conch, FloralCorner, GoldDivider, Kalash, Kolam } from '@/components/ornaments'
-import { Photo } from '@/components/ui/Photo'
-import { photos } from '@/content/media'
-import { kural, kurunthokai, promises } from '@/content/verses'
+import { Agal, Conch, FloralCorner, GoldDivider, Kalash, Kolam } from '@/components/ornaments'
+import { andal, promises } from '@/content/verses'
 import { useLang } from '@/hooks/useLang'
 import { inView, riseIn, stagger } from '@/theme/motion'
 import { Section } from './Section'
@@ -15,47 +13,34 @@ export function Verses() {
     <Section
       id="verses"
       tone="ivory"
-      eyebrow={lang === 'ta' ? 'சங்கத் தமிழ்' : 'From Ancient Tamil'}
-      title={lang === 'ta' ? 'அன்பின் கவிதை' : 'A Poem of Two Hearts'}
-      intro={lang === 'ta' ? 'இரண்டாயிரம் ஆண்டுகள் பழமையான காதல் பாடல்.' : 'A love poem written in Tamil two thousand years ago, as true today as it was then.'}
+      eyebrow={lang === 'ta' ? 'நாச்சியார் திருமொழி' : 'From Andal\'s Nachiyar Thirumozhi'}
+      title={lang === 'ta' ? 'ஆண்டாளின் மணக்கனவு' : 'Andal\'s Wedding Dream'}
+      intro={lang === 'ta' ? 'ஆயிரம் ஆண்டுகளுக்கு முன் ஆண்டாள் பாடிய இந்தப் பாசுரம், இன்றும் தமிழ்த் திருமணங்களில் ஒலிக்கிறது.' : 'Sung by Andal more than a thousand years ago, this verse still fills Tamil wedding halls today.'}
     >
-      {/* the poem, with jasmine photograph */}
-      <div className="relative mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[1fr_1.4fr]">
-        <div className="relative mx-auto aspect-square w-full max-w-sm">
-          <Kolam variant="lotus" className="absolute -inset-6 text-gold-600/25" animate={false} />
-          <div className="absolute inset-6 overflow-hidden rounded-full ring-2 ring-gold-600 ring-offset-8 ring-offset-ivory-50">
-            <Photo photo={photos.jasmine} className="absolute inset-0" />
-          </div>
-        </div>
-        <div className="relative px-6 py-10 text-center md:text-left">
-          <FloralCorner corner="tl" className="absolute left-0 top-0 w-20" />
-          <FloralCorner corner="br" className="absolute bottom-0 right-0 w-20" />
-          <div lang="ta" className="tamil space-y-1 text-[1.15rem] font-semibold leading-relaxed text-vermilion-700 sm:text-[1.35rem]">
-            {kurunthokai.tamil.map((l) => (
-              <p key={l}>{l}</p>
-            ))}
-          </div>
-          <GoldDivider className="my-5 text-gold-600 md:mx-0" animate={false} />
-          <div className="space-y-0.5 font-display text-display-md font-light italic leading-snug text-maroon-900">
-            {kurunthokai.english.map((l) => (
-              <p key={l}>{l}</p>
-            ))}
-          </div>
-          <p className="eyebrow mt-5 text-gold-700">{t(kurunthokai.source)}</p>
-        </div>
-      </div>
-
-      {/* Thirukkural on married life */}
-      <div className="bg-red-silk relative mx-auto mt-20 max-w-4xl overflow-hidden px-6 py-12 text-center text-ivory-50 shadow-panel sm:px-12">
-        <div className="absolute inset-3 border border-gold-400/50" />
-        <BrassLamp className="relative mx-auto w-12 text-gold-400" />
-        <div lang="ta" className="tamil relative mt-5 text-2xl font-semibold leading-relaxed text-gold-400 sm:text-[1.7rem]">
-          {kural.tamil.map((l) => (
+      {/* Andal's wedding dream */}
+      <div className="relative mx-auto max-w-4xl px-6 py-14 text-center sm:px-14">
+        <FloralCorner corner="tl" className="absolute left-0 top-0 w-20 sm:w-24" />
+        <FloralCorner corner="tr" className="absolute right-0 top-0 w-20 sm:w-24" />
+        <FloralCorner corner="bl" className="absolute bottom-0 left-0 w-20 sm:w-24" />
+        <FloralCorner corner="br" className="absolute bottom-0 right-0 w-20 sm:w-24" />
+        <Kolam variant="lotus" className="pointer-events-none absolute left-1/2 top-1/2 w-[min(90vw,34rem)] -translate-x-1/2 -translate-y-1/2 text-gold-600/10" animate={false} />
+        <span className="relative mx-auto grid size-20 place-items-center rounded-full bg-vermilion-700 ring-2 ring-gold-600 ring-offset-4 ring-offset-ivory-50">
+          <Conch className="size-10 text-gold-400" />
+        </span>
+        <div lang="ta" className="tamil relative mt-8 space-y-1.5 text-[1.15rem] font-semibold leading-relaxed text-vermilion-700 sm:text-[1.45rem]">
+          {andal.tamil.map((l) => (
             <p key={l}>{l}</p>
           ))}
         </div>
-        <p className="relative mx-auto mt-4 max-w-xl font-display text-display-md font-light italic leading-snug">{kural.english}</p>
-        <p className="eyebrow relative mt-5 text-gold-400">{t(kural.source)}</p>
+        <GoldDivider className="relative mx-auto my-6 text-gold-600" animate={false} />
+        <p lang="ta" className="tamil relative mx-auto max-w-2xl text-[1.05rem] italic leading-loose text-ink-900/85 sm:text-lg">{andal.meaning}</p>
+        <GoldDivider className="relative mx-auto my-6 text-gold-600" animate={false} />
+        <div className="relative space-y-0.5 font-display text-display-md font-light italic leading-snug text-maroon-900">
+          {andal.english.map((l) => (
+            <p key={l}>{l}</p>
+          ))}
+        </div>
+        <p className="eyebrow relative mt-7 text-gold-700">{t(andal.source)}</p>
       </div>
 
       {/* three promises */}

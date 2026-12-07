@@ -1,31 +1,27 @@
 import type { Bilingual } from './types'
 
 /**
- * Classical Tamil verses on love and married life. Both are ancient public-domain
- * texts; the English renderings are our own and can be edited freely.
+ * Andal's Nachiyar Thirumozhi 6.2 (from "Vaaranam Aayiram", sung at Tamil weddings).
+ * The verse is an ancient public-domain text; the Tamil meaning and the English
+ * rendering are our own and can be edited freely.
  */
-export const kurunthokai = {
-  source: { en: 'Kurunthokai 40 · Sembulappeyaneeraar', ta: 'குறுந்தொகை 40 · செம்புலப்பெயனீரார்' } satisfies Bilingual,
+export const andal = {
+  source: { en: 'Nachiyar Thirumozhi 6.2 · Andal', ta: 'நாச்சியார் திருமொழி 6.2 · ஆண்டாள்' } satisfies Bilingual,
   tamil: [
-    'யாயும் ஞாயும் யாரா கியரோ',
-    'எந்தையும் நுந்தையும் எம்முறைக் கேளிர்',
-    'யானும் நீயும் எவ்வழி யறிதும்',
-    'செம்புலப் பெயனீர் போல',
-    'அன்புடை நெஞ்சம் தாம்கலந் தனவே',
+    'மத்தளம் கொட்ட வரி சங்கம் நின்றூத',
+    'முத்துடைத் தாமம் நிரை தாழ்ந்த பந்தற்கீழ்',
+    'மைத்துனன் நம்பி மதுசூதன் வந்து என்னைக்',
+    'கைத்தலம் பற்றக் கனாக் கண்டேன் தோழீ! நான்',
   ],
+  meaning:
+    'தோழி! மத்தளங்கள் முழங்க, வரிசங்குகள் ஓயாமல் ஒலிக்க, முத்து மாலைகள் வரிசையாகத் தொங்கும் மணப்பந்தலின் கீழ், என் மைத்துனனும் நற்பண்புகள் நிறைந்தவனுமான மதுசூதனன் வந்து என் கரம் பற்றினான். இதை நான் கனவில் கண்டேன்.',
   english: [
-    'Who is your mother to mine?',
-    'How is your father kin to mine?',
-    'By what path did you and I come to know each other?',
-    'Yet like rain upon the red earth,',
-    'our loving hearts have flowed into one.',
+    'The maddalam drums were beating,',
+    'the spiralled conches sounding without pause;',
+    'beneath a pandal hung with rows of pearl garlands,',
+    'Madhusudhan, my beloved, came and took my hand.',
+    'This, my friend, is the dream I saw.',
   ],
-}
-
-export const kural = {
-  source: { en: 'Thirukkural 45', ta: 'திருக்குறள் 45' } satisfies Bilingual,
-  tamil: ['அன்பும் அறனும் உடைத்தாயின் இல்வாழ்க்கை', 'பண்பும் பயனும் அது'],
-  english: 'When a home holds both love and virtue, that is its grace and its reward.',
 }
 
 export const promises: Array<{ title: Bilingual; text: Bilingual }> = [

@@ -6,11 +6,10 @@ import { Countdown } from '@/sections/Countdown'
 import { Couple } from '@/sections/Couple'
 import { Events } from '@/sections/Events'
 import { FloatingDock } from '@/sections/FloatingDock'
-import { Gallery } from '@/sections/Gallery'
 import { Hero } from '@/sections/Hero'
 import { Invitation } from '@/sections/Invitation'
 import { Opening } from '@/sections/Opening'
-import { Rituals } from '@/sections/Rituals'
+import { Together } from '@/sections/Together'
 import { TopNav } from '@/sections/TopNav'
 import { Venue } from '@/sections/Venue'
 import { Verses } from '@/sections/Verses'
@@ -31,9 +30,8 @@ export default function InvitationPage() {
         <Verses />
         <Countdown />
         <Events />
-        <Rituals />
+        <Together />
         <Venue />
-        <Gallery />
       </main>
       <Blessings />
       {open && <FloatingDock playing={audio.playing} musicAvailable={audio.available} onToggleMusic={audio.toggle} />}

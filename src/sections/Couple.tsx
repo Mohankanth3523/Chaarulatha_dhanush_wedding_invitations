@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Conch, GoldDivider, Kolam, PalaceArch } from '@/components/ornaments'
+import { Conch, GoldDivider, PalaceArch } from '@/components/ornaments'
 import type { Person } from '@/content/types'
 import { wedding } from '@/content/wedding'
 import { useLang } from '@/hooks/useLang'
@@ -13,19 +13,17 @@ function PersonCard({ person, role, image }: { person: Person; role: string; ima
   const { t, lang } = useLang()
   return (
     <motion.article variants={riseIn} className="flex flex-col items-center text-center">
-      {/* Portrait niche: the couple's illustrated portraits */}
+      {/* Portrait niche: the couple's own photographs */}
       <PalaceArch className="aspect-[3/4] w-64 sm:w-72 lg:w-80" line="text-gold-400">
         <div className="bg-night absolute inset-0" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(230,196,107,0.45),rgba(209,38,43,0.18)_45%,transparent_72%)]" />
-        <Kolam variant="lotus" className="absolute left-1/2 top-[38%] w-[85%] -translate-x-1/2 -translate-y-1/2 text-gold-400/25" animate={false} />
         <img
           src={image}
-          alt={person.shortName.en}
+          alt={t(person.name)}
           loading="lazy"
           decoding="async"
-          className="absolute bottom-[3%] left-1/2 h-[86%] w-auto max-w-[92%] -translate-x-1/2 object-contain object-bottom drop-shadow-[0_10px_18px_rgba(46,26,20,0.55)]"
+          className="absolute inset-0 size-full object-cover object-top"
         />
-        <div className="absolute inset-x-0 bottom-0 h-[6%] bg-gradient-to-t from-maroon-900/80 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-[18%] bg-gradient-to-t from-maroon-900/70 to-transparent" />
       </PalaceArch>
       <p className="eyebrow mt-7 text-gold-400">{role}</p>
       <h3 className={cn('mt-2', lang === 'ta' ? 'tamil text-3xl font-bold text-ivory-50' : 'font-script text-script-lg text-gold-400')}>{t(person.name)}</h3>

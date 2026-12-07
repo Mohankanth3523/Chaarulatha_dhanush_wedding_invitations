@@ -15,14 +15,38 @@ export function whatsappUrl(text: string): string {
   return `https://wa.me/?text=${encodeURIComponent(text)}`
 }
 
-/** Native share sheet on phones, WhatsApp link otherwise. Returns true if the native sheet was used. */
-export async function shareInvitation(url: string): Promise<boolean> {
+/** The invitation banner, also used as the link-preview (Open Graph) image. */
+export const ogImage = `${import.meta.env.BASE_URL}og-image.jpg`
+
+async function bannerFile(): Promise<File | null> {
+  try {
+    const res = await fetch(ogImage)
+    if (!res.ok) return null
+    return new File([await res.blob()], 'chaaru-weds-dhanush.jpg', { type: 'image/jpeg' })
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Native share sheet on phones (with the invitation banner attached where the
+ * browser allows it), WhatsApp link otherwise. The WhatsApp link shows the same
+ * banner through the page's Open Graph preview. Returns true if the native sheet was used.
+ */
+export async function shareInvitation(pageUrl: string): Promise<boolean> {
+  // Always share the public address, so the WhatsApp preview shows the banner.
+  const site = import.meta.env.VITE_SITE_URL as string | undefined
+  const url = site ? `${site.replace(/\/$/, '')}/` : pageUrl
   const text = shareMessage(url)
   if (typeof navigator !== 'undefined' && 'share' in navigator) {
+    const file = await bannerFile()
+    const withImage: ShareData | null = file ? { title: wedding.coupleLine.en, text, files: [file] } : null
     try {
-      await navigator.share({ title: wedding.coupleLine.en, text, url })
+      if (withImage && navigator.canShare?.(withImage)) await navigator.share(withImage)
+      else await navigator.share({ title: wedding.coupleLine.en, text, url })
       return true
-    } catch {
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') return true
       /* fall through to WhatsApp */
     }
   }

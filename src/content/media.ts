@@ -25,21 +25,3 @@ export const photos = {
 } as const
 
 export const music = `${import.meta.env.BASE_URL}audio/bgm.mp3`
-
-const g = (n: number, alt: string): Photo => img(`gallery/g${String(n).padStart(2, '0')}.jpg`, alt)
-
-/** Gallery photos are used only here, never elsewhere on the page. */
-export const gallery: Photo[] = [
-  g(7, 'Colourful painted sculptures on a South Indian temple gopuram'),
-  g(1, "A bride's hands with intricate mehendi and gold bangles"),
-  g(4, 'Rows of brass temple bells on bright orange threads'),
-  g(6, 'A stack of silk sarees with gold zari borders'),
-  g(8, 'A pookolam made of yellow and red flower petals'),
-  g(2, 'A South Indian wedding feast served on a banana leaf'),
-  g(10, 'Jasmine and rose garlands hanging at a flower market'),
-  g(3, 'A coconut kalash with flowers, bananas, betel leaf and areca nuts'),
-  g(5, 'A brass vessel full of floating flower petals'),
-  g(9, 'Hands playing the thavil drum'),
-  photos.bananaLeaf,
-  photos.kolam,
-]

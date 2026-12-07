@@ -9,7 +9,6 @@ const links = [
   { id: 'couple', en: 'Couple', ta: 'மணமக்கள்' },
   { id: 'events', en: 'Events', ta: 'நிகழ்வுகள்' },
   { id: 'venue', en: 'Venue', ta: 'இடம்' },
-  { id: 'rituals', en: 'Rituals', ta: 'சடங்குகள்' },
 ] as const
 
 export function TopNav() {

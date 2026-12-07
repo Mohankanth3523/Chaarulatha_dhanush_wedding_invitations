@@ -9,7 +9,7 @@ import type { WeddingContent } from './types'
  * Components must read from here; never hard-code names, dates or places.
  *
  * Open item: the host's name is printed "S. Chanthosh" on the English card and
- * "S. சந்தோஷ்" (Santhosh) on the Tamil card. "Santhosh" is used until confirmed.
+ * "S. சந்தோஷ்" on the Tamil card. Spelling confirmed by Mohan as "Chanthosh".
  */
 export const wedding = {
   invocation: { en: 'Sri Ramajeyam', ta: 'ஸ்ரீ ராமஜெயம்' },
@@ -92,7 +92,7 @@ export const wedding = {
 
   hosts: {
     invitedBy: { en: 'S. Sridhar and S. Kokila', ta: 'S. ஸ்ரீதர் – S. கோகிலா' },
-    awaitingYou: { en: 'S. Santhosh, B.Tech, M.Sc.', ta: 'S. சந்தோஷ் B.Tech. M.Sc.' },
+    awaitingYou: { en: 'S. Chanthosh, B.Tech, M.Sc.', ta: 'S. சந்தோஷ் B.Tech. M.Sc.' },
   },
 
   tamilInvitation: {
